@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポケモン対戦記録ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>対戦記録ツール</h1>
+
+        <!-- 入力フォーム -->
+        <div class="card">
+            <h2>新しい対戦を記録</h2>
+            <form id="record-form">
+                <div class="form-group">
+                    <label>勝敗:</label>
+                    <label><input type="radio" name="result" value="win" required> 勝ち</label>
+                    <label><input type="radio" name="result" value="lose"> 負け</label>
+                </div>
+
+                <!-- 【追加】自分のパーティ名 -->
+                <div class="form-group">
+                    <label for="my-party-name">自分のパーティ名（例：ガチグマ軸、雨パ、など後で絞り込むための名前）:</label>
+                    <input type="text" id="my-party-name" placeholder="パーティ名を入力" required>
+                </div>
+
+                <div class="form-group">
+                    <label>相手のパーティ (6体):</label>
+                    <div class="grid-inputs">
+                        <input type="text" class="enemy-mon" placeholder="1体目" required>
+                        <input type="text" class="enemy-mon" placeholder="2体目" required>
+                        <input type="text" class="enemy-mon" placeholder="3体目" required>
+                        <input type="text" class="enemy-mon" placeholder="4体目" required>
+                        <input type="text" class="enemy-mon" placeholder="5体目" required>
+                        <input type="text" class="enemy-mon" placeholder="6体目" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>選出されたポケモン (3体) と 厳しさ(1:余裕 〜 5:無理):</label>
+                    <div id="selected-inputs">
+                        <div class="selected-row">
+                            <input type="text" class="selected-mon" placeholder="選出1体目" required>
+                            <select class="difficulty">
+                                <option value="1">1 (余裕)</option>
+                                <option value="2">2</option>
+                                <option value="3" selected>3 (普通)</option>
+                                <option value="4">4</option>
+                                <option value="5">5 (無理)</option>
+                            </select>
+                        </div>
+                        <div class="selected-row">
+                            <input type="text" class="selected-mon" placeholder="選出2体目" required>
+                            <select class="difficulty">
+                                <option value="1">1 (余裕)</option>
+                                <option value="2">2</option>
+                                <option value="3" selected>3 (普通)</option>
+                                <option value="4">4</option>
+                                <option value="5">5 (無理)</option>
+                            </select>
+                        </div>
+                        <div class="selected-row">
+                            <input type="text" class="selected-mon" placeholder="選出3体目" required>
+                            <select class="difficulty">
+                                <option value="1">1 (余裕)</option>
+                                <option value="2">2</option>
+                                <option value="3" selected>3 (普通)</option>
+                                <option value="4">4</option>
+                                <option value="5">5 (無理)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>反省点:</label>
+                    <select id="reflection">
+                        <option value="なし">なし</option>
+                        <option value="知らないポケモンがいた">知らないポケモンがいた</option>
+                        <option value="選択ミス(技)">選択ミス(技)</option>
+                        <option value="選択ミス(交代)">選択ミス(交代)</option>
+                        <option value="ポケモンの選出ミス">ポケモンの選出ミス</option>
+                        <option value="その他">その他</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">記録する</button>
+            </form>
+        </div>
+
+        <!-- 統計表示 -->
+        <div class="card">
+            <h2>統計データ</h2>
+
+            <!-- 【追加】自分のパーティでの絞り込みフィルター -->
+            <div class="filter-group">
+                <label for="filter-my-party"><strong>表示する自分のパーティを絞り込み:</strong></label>
+                <select id="filter-my-party">
+                    <option value="all">すべての対戦データ</option>
+                    <!-- JavaScriptで自動的に追加されます -->
+                </select>
+            </div>
+
+            <div id="overall-stats" class="stats-text"></div>
+            
+            <h3>相手のポケモン別データ <small style="font-size: 0.6em; color: #666;">(項目クリックで並べ替え)</small></h3>
+            <div class="table-responsive">
+                <table id="pokemon-stats-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="name">ポケモン ↕</th>
+                            <th class="sortable" data-sort="encounter">遭遇率<br>(パーティ) ↕</th>
+                            <th class="sortable" data-sort="partyWin">勝率<br>(パーティ) ↕</th>
+                            <th class="sortable" data-sort="selection">選出率<br>(対遭遇) ↕</th>
+                            <th class="sortable" data-sort="selectWin">勝率<br>(選出時) ↕</th>
+                            <th class="sortable" data-sort="difficulty">平均厳しさ ↕</th>
+                            <th>多い反省点</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- JavaScriptでデータが挿入されます -->
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>全体の反省点割合</h3>
+            <ul id="reflection-stats"></ul>
+            
+            <button id="clear-btn" class="btn btn-danger">全データを消去</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
